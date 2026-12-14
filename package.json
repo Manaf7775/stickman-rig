@@ -1,0 +1,41 @@
+{
+  "name": "stickman-rig",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A typed, deterministic SVG stick-figure rig for frame-accurate video: two-bone IK, pose and mood libraries, gait cycles and seeded camera shake, driven by GSAP and rendered to MP4 with HyperFrames.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Manaf Abbas",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Manaf7775/stickman-rig.git"
+  },
+  "homepage": "https://github.com/Manaf7775/stickman-rig#readme",
+  "bugs": {
+    "url": "https://github.com/Manaf7775/stickman-rig/issues"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "test:browser": "npm run build && node scripts/browser-check.mjs",
+    "check": "npm run build && hyperframes check demo",
+    "preview": "npm run build && hyperframes preview demo",
+    "snapshot": "npm run build && hyperframes snapshot demo --at 1,4.5,7.5,10.5,12.9",
+    "render": "npm run build && hyperframes render demo --output docs/demo.mp4",
+    "verify": "npm run typecheck && npm test && npm run test:browser && npm run check"
+  },
+  "dependencies": {
+    "gsap": "3.15.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "hyperframes": "0.10.4",
+    "puppeteer-core": "^25.19.0",
+    "typescript": "^7.0.2"
+  }
+}

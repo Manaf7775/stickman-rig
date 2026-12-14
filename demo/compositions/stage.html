@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f4f1ea; }
+    #stage-host { position: absolute; inset: 0; }
+    .stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; }
+    .layer { position: absolute; left: 0; top: 0; overflow: visible; }
+    .ground { stroke: #15161a; stroke-width: 6; stroke-linecap: round; }
+    .puff { fill: #15161a; }
+    .ring { fill: none; stroke: #ff5a1f; stroke-width: 3; stroke-dasharray: 10 10; opacity: 0.6; }
+    .bones { fill: none; stroke: #ff5a1f; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+    .target { fill: #ff5a1f; stroke: #f4f1ea; stroke-width: 5; }
+    .readout { position: absolute; left: 72px; bottom: 64px; font-family: "JetBrains Mono", monospace; font-weight: 700;
+      font-size: 30px; letter-spacing: 0.02em; color: #15161a; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="stage" data-width="1080" data-height="1080" data-layout-allow-overflow>
+    <div id="stage-host"></div>
+  </div>
+  <script>
+    (function () {
+      // One paused timeline with a single clock tween; every frame is drawn by scene.render(t).
+      var tl = gsap.timeline({ paused: true });
+      var scene = StickmanRig.demo.mountDemo(document.getElementById("stage-host"));
+      StickmanRig.bindToTimeline(tl, scene.duration, scene.render);
+      window.__timelines["stage"] = tl;
+    })();
+  </script>
+</template>
